@@ -3,7 +3,7 @@
 # ============================================================================
 
 # Stage 1: Builder con UV
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 
 WORKDIR /app
 
@@ -26,7 +26,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 # ============================================================================
 # Stage 2: Runtime (slim)
 # ============================================================================
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
